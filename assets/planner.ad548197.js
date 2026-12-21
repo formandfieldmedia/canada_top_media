@@ -6,7 +6,7 @@ const d = document, f = d.querySelector('[data-planner]');
 if (f) {
   const $ = (q, el = d) => el.querySelector(q), $$ = (q, el = d) => [...el.querySelectorAll(q)];
   const FR = /^fr/i.test(d.documentElement.lang || '');
-  const T_FR = {"Enter a valid email address.": "Entrez une adresse courriel valide.", "This field is required.": "Ce champ est obligatoire.", "Reference materials": "Documents de référence", "Project brief · Canada Top Media": "Mandat de projet · Canada Top Media", "Starting point:": "Point de départ :", "Your saved draft has been restored.": "Votre brouillon enregistré a été restauré.", "Start again": "Recommencer", "Starting from": "À partir de", "Everything below can be changed.": "Tout ce qui suit peut être modifié.", "Draft saved in this browser.": "Brouillon enregistré dans ce navigateur.", "Sending…": "Envoi en cours…", "This is a preview copy: forms are connected only on the live site. Nothing was sent.": "Ceci est une copie d’aperçu : les formulaires ne sont connectés que sur le site en ligne. Rien n’a été envoyé.", "Project brief: ": "Mandat de projet : ", "new project": "nouveau projet", "Edit": "Modifier", "Nothing entered. That is fine: we will ask.": "Rien d’inscrit. Ce n’est pas un problème : nous vous poserons la question."};
+  const T_FR = {"Enter a valid email address.": "Entrez une adresse courriel valide.", "This field is required.": "Ce champ est obligatoire.", "Reference materials": "Documents de référence", "Project brief · Canada Top Media": "Mandat de projet · Canada Top Media", "Starting point:": "Point de départ :", "Your saved draft has been restored.": "Votre brouillon enregistré a été restauré.", "Start again": "Recommencer", "Starting from": "À partir de", "Everything below can be changed.": "Tout ce qui suit peut être modifié.", "Draft kept for this browser tab.": "Brouillon conservé pour cet onglet du navigateur.", "Sending…": "Envoi en cours…", "This is a preview copy: forms are connected only on the live site. Nothing was sent.": "Ceci est une copie d’aperçu : les formulaires ne sont connectés que sur le site en ligne. Rien n’a été envoyé.", "Project brief: ": "Mandat de projet : ", "new project": "nouveau projet", "Edit": "Modifier", "Nothing entered. That is fine: we will ask.": "Rien d’inscrit. Ce n’est pas un problème : nous vous poserons la question."};
   const t = (k) => (FR && T_FR[k]) || k;
   const P = JSON.parse($('#plan-data').textContent);
   const steps = $$('[data-step]', f), nav = $('.pl-n', f), stat = $('.pl-s', f);
@@ -72,15 +72,16 @@ if (f) {
     $('.pl-rv', f).innerHTML = c.map((g) => `<section><h4><span class="num">${String(g.i + 1).padStart(2, '0')}</span>${esc(g.title)} <button type="button" class="ln" data-edit-step="${g.i}">${t('Edit')}</button></h4>${g.rows.length ? `<dl>${g.rows.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>` : `<p class="pl-e">${t('Nothing entered. That is fine: we will ask.')}</p>`}</section>`).join('');
     const ta = $('textarea[name="summary"]', f); if (!summaryTouched) ta.value = text();
   };
-  // Drafts (where the browser allows storage)
+  // Drafts are kept for this browser tab only (session storage), so project details are not left behind on the device.
+  try { localStorage.removeItem('ctm-planner'); localStorage.removeItem('ctm-planner-fr'); } catch (e) { /* storage unavailable */ }
   const KEY = FR ? 'ctm-planner-fr' : 'ctm-planner';
-  const save = () => { try { const o = {}; for (const el of f.elements) { if (!el.name || el.type === 'file' || el.name === 'website') continue; if (el.type === 'checkbox' || el.type === 'radio') { if (el.checked) (o[el.name] ||= []).push(el.value); } else if (el.value) o[el.name] = el.value; } localStorage.setItem(KEY, JSON.stringify(o)); } catch (e) { /* storage unavailable */ } };
+  const save = () => { try { const o = {}; for (const el of f.elements) { if (!el.name || el.type === 'file' || el.name === 'website') continue; if (el.type === 'checkbox' || el.type === 'radio') { if (el.checked) (o[el.name] ||= []).push(el.value); } else if (el.value) o[el.name] = el.value; } sessionStorage.setItem(KEY, JSON.stringify(o)); } catch (e) { /* storage unavailable */ } };
   const restore = (o) => { for (const el of f.elements) { if (!el.name || !(el.name in o) || el.type === 'file') continue; if (el.type === 'checkbox' || el.type === 'radio') el.checked = [].concat(o[el.name]).includes(el.value); else el.value = o[el.name]; } };
   const q = new URLSearchParams(window.__pv ? window.__pv.q : location.search);
   if (q.getAll('loc').length && !q.get('location')) q.set('location', q.getAll('loc').join(', '));
   const keys = ['program', 'solution', 'need', 'scope', 'service', 'industry', 'location', 'country', 'ref'].filter((k) => q.get(k));
-  if (!keys.length) { try { const o = JSON.parse(localStorage.getItem(KEY) || 'null'); if (o) { restore(o); stat.innerHTML = t('Your saved draft has been restored.') + ` <button type="button" class="ln" data-clear>${t('Start again')}</button>`; } } catch (e) { /* storage unavailable */ } }
-  f.addEventListener('click', (e) => { if (e.target.closest('[data-clear]')) { try { localStorage.removeItem(KEY); } catch (er) { /* */ } f.reset(); stat.textContent = ''; sync(); show(0); } });
+  if (!keys.length) { try { const o = JSON.parse(sessionStorage.getItem(KEY) || 'null'); if (o) { restore(o); stat.innerHTML = t('Your saved draft has been restored.') + ` <button type="button" class="ln" data-clear>${t('Start again')}</button>`; } } catch (e) { /* storage unavailable */ } }
+  f.addEventListener('click', (e) => { if (e.target.closest('[data-clear]')) { try { sessionStorage.removeItem(KEY); } catch (er) { /* */ } f.reset(); stat.textContent = ''; sync(); show(0); } });
   // Carry selections made elsewhere on the site into the planner
   const starts = [];
   for (const k of keys) {
@@ -98,7 +99,7 @@ if (f) {
   sync(); show(0, false);
   // Downloads
   $('[data-download]', f).addEventListener('click', () => { const b = new Blob([$('textarea[name="summary"]', f).value || text()], { type: 'text/plain' }); const a = d.createElement('a'); a.href = URL.createObjectURL(b); a.download = FR ? 'mandat-de-projet.txt' : 'project-brief.txt'; d.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 2000); });
-  $('[data-save]', f).addEventListener('click', () => { save(); const m = $('.pl-sv', f); m.textContent = t('Draft saved in this browser.'); });
+  $('[data-save]', f).addEventListener('click', () => { save(); const m = $('.pl-sv', f); m.textContent = t('Draft kept for this browser tab.'); });
   // Submission: success is shown only when the form service accepts the request.
   f.addEventListener('submit', async (e) => {
     e.preventDefault();
@@ -109,7 +110,7 @@ if (f) {
     try {
       const r = await fetch(f.getAttribute('action'), { method: 'POST', body: new FormData(f) });
       if (!r.ok) throw new Error(String(r.status));
-      try { localStorage.removeItem(KEY); } catch (er) { /* */ }
+      try { sessionStorage.removeItem(KEY); } catch (er) { /* */ }
       { const u_ = f.getAttribute('action'); window.__go ? window.__go(u_) : (location.href = u_); }
     } catch (err) {
       btn.disabled = false; out.className = 'pl-o bad';
