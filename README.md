@@ -1,6 +1,6 @@
 # Canada Top Media
 
-The Canada Top Media website, release 4.0, in English and French.
+The Canada Top Media website, release 4.1, in English and French.
 
 - Static site: HTML, CSS, JavaScript and media. No build step is needed to serve it.
 - Every page is marked "noindex" until launch is approved.
