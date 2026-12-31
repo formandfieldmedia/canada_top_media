@@ -3,7 +3,7 @@
 The national website of Canada Top Media, commercial video production across Canada, in English and French.
 
 - Address: https://canadatopmedia.ca/
-- Pages: 1,817, English at the root and French under `/fr/`
+- Pages: 1,795, English at the root and French under `/fr/`
 - Enquiries: sales@canadatopmedia.ca
 
 ## Serving it
@@ -19,7 +19,7 @@ The site is finished HTML, CSS, JavaScript and media. There is nothing to instal
 | `production-brief/`, `fr/plan-de-production/` | A commercial production brief, set out in full |
 | `locations/`, `fr/villes/`, `fr/canada/` | The directory of places, with a commissioning guide on 40 of them |
 | `industries/`, `markets/`, `programs/`, `solutions/` | Pages by industry, market, program and purpose |
-| `resources/guides/`, `fr/ressources/guides-techniques/` | Planning guides for buyers, 32 of them with tables, checklists and official sources |
+| `resources/guides/`, `fr/ressources/guides-techniques/` | Planning guides for buyers, 21 of them with tables, checklists and official sources |
 | `contact/`, `fr/contact/` | The enquiry |
 | `assets/` | Styles, scripts, typefaces and one search index for each language |
 | `media/` | Photographs and moving pictures, in the sizes the pages use |
@@ -34,7 +34,7 @@ Styles, scripts and search indexes carry a code made from their content in the f
 | --- | --- | --- |
 | 01 | [Video production](https://canadatopmedia.ca/commercial-video-production/) | [Production vidéo](https://canadatopmedia.ca/fr/production-video-commerciale/) |
 | 02 | [Web development](https://canadatopmedia.ca/services/digital-experiences/website-design/) | [Développement Web](https://canadatopmedia.ca/fr/services/digital-experiences/conception-de-sites-web/) |
-| 03 | [Full-stack development](https://canadatopmedia.ca/services/full-stack-development/) | [Développement Web full stack](https://canadatopmedia.ca/fr/services/developpement-web-full-stack/) |
+| 03 | [Full-stack development](https://canadatopmedia.ca/services/full-stack-development/) | [Applications Web sur mesure](https://canadatopmedia.ca/fr/services/developpement-web-full-stack/) |
 | 04 | [Photography](https://canadatopmedia.ca/services/photography/) | [Photographie](https://canadatopmedia.ca/fr/services/photography/) |
 | 05 | [Printing services](https://canadatopmedia.ca/services/print-physical-media/) | [Services d’impression](https://canadatopmedia.ca/fr/services/print-physical-media/) |
 
