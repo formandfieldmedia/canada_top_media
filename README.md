@@ -3,7 +3,7 @@
 The national website of Canada Top Media, commercial video production across Canada, in English and French.
 
 - Address: https://canadatopmedia.ca/
-- Pages: 1,751, English at the root and French under `/fr/`
+- Pages: 1,817, English at the root and French under `/fr/`
 - Enquiries: sales@canadatopmedia.ca
 
 ## Serving it
@@ -19,6 +19,7 @@ The site is finished HTML, CSS, JavaScript and media. There is nothing to instal
 | `production-brief/`, `fr/plan-de-production/` | A commercial production brief, set out in full |
 | `locations/`, `fr/villes/`, `fr/canada/` | The directory of places, with a commissioning guide on 40 of them |
 | `industries/`, `markets/`, `programs/`, `solutions/` | Pages by industry, market, program and purpose |
+| `resources/guides/`, `fr/ressources/guides-techniques/` | Planning guides for buyers, 32 of them with tables, checklists and official sources |
 | `contact/`, `fr/contact/` | The enquiry |
 | `assets/` | Styles, scripts, typefaces and one search index for each language |
 | `media/` | Photographs and moving pictures, in the sizes the pages use |
@@ -39,7 +40,7 @@ Styles, scripts and search indexes carry a code made from their content in the f
 
 ## Changing it
 
-The opening text, the five services in every menu, the production brief, the full-stack pages, the commissioning guides and the enquiry are written into the pages by a script that is kept outside this repository. An edit made by hand to one of these parts is lost the next time the script runs, so it belongs in the script.
+The opening text, the five services in every menu, the production brief, the full-stack pages, the commissioning guides, the planning guides, the depth of 24 industry pages and the enquiry are written into the pages by a script that is kept outside this repository. An edit made by hand to one of these parts is lost the next time the script runs, so it belongs in the script.
 
 Every page open to search engines has a twin in the other language. Change both, and keep the addresses as they are: pages, menus, search indexes and `sitemap.xml` all refer to them.
 
