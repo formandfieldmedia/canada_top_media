@@ -1,0 +1,12 @@
+@media(prefers-reduced-motion:no-preference){@supports(animation-timeline:view()){@media screen{
+.agr-l>li,.gd-l>li,.stp>li,.nrs li{position:relative}
+.agr-l>li::after,.gd-l>li::after,.stp>li::after{content:"";position:absolute;left:0;right:0;top:-1px;height:2px;background:#e10600;transform-origin:0 50%;pointer-events:none;animation:fp-r linear both;animation-timeline:view();animation-range:entry 30% cover 46%}
+@keyframes fp-r{0%{transform:scaleX(0)}60%{transform:scaleX(1)}100%{transform:scaleX(.14)}}
+.gd-l>li::after{animation-name:fp-f}@keyframes fp-f{from{transform:scaleX(0)}to{transform:none}}
+.gd-l>li :is(.num,.mono):first-child,.stp>li>:is(.num,.mono):first-child,.agr-l>li>.num{transform-origin:0 50%;animation:fp-n linear both;animation-timeline:view();animation-range:entry 20% cover 38%}@keyframes fp-n{0%{transform:scale(.7)}70%{transform:scale(1.7)}100%{transform:none}}
+.agr-l>li>h3,.gd-l>li h3,.stp>li>h3,.nrs li>*{animation:fp-x linear both;animation-timeline:view();animation-range:entry 0% cover 24%}@keyframes fp-x{from{transform:translateX(var(--fp,26px))}to{transform:none}}
+.nrs li:nth-child(2){--fp:52px}.nrs li:nth-child(3){--fp:78px}.nrs{overflow-x:clip}
+.nrg dl dd{animation:fp-x linear both;animation-timeline:view();animation-range:entry 0% cover 24%;--fp:min(72px,14vw)}.nrg{overflow-x:clip}
+.card.step{position:relative;animation:fp-s linear both;animation-timeline:view();animation-range:entry 0% cover 26%}@keyframes fp-s{from{transform:translateY(var(--st,18px))}to{transform:none}}.card.step:nth-child(2){--st:36px}.card.step:nth-child(3){--st:54px}.card.step:nth-child(4){--st:72px}
+.card.step::after{content:"";position:absolute;left:-1px;right:-1px;top:-1px;height:3px;background:#e10600;transform-origin:0 50%;animation:fp-f linear both;animation-timeline:view();animation-range:cover var(--sa,10%) cover var(--sb,22%)}.card.step:nth-child(2){--sa:18%;--sb:30%}.card.step:nth-child(3){--sa:26%;--sb:38%}.card.step:nth-child(4){--sa:34%;--sb:46%}
+}}}
